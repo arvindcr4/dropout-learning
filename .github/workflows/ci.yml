@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # Native deps (better-sqlite3 / sqlite3) are not needed for the Jest
+      # suite and fail to build on newer Node, so skip their install scripts.
+      - run: npm install --ignore-scripts
+      - run: npx jest
